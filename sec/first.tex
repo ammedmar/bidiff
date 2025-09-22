@@ -1,0 +1,144 @@
+% !TEX root = ../bidiff.tex
+
+\begin{frame}{Basic conventions}
+	\begin{itemize}[itemsep=1.2em]
+		\pause\item Work over a field \(\k\) of characteristic \(0\).
+		\item A \(\Z\)-graded vector space \(V = \bigoplus_{n\in\Z} V_n\) is called a \colorit{complex}.
+		\item A linear map \(f \colon V \to W\) has \colorit{degree} \(k\) if \(f(V_n) \subseteq W_{n+k}\) for all \(n \in \Z\).
+		\pause\item A \colorit{differential} is a degree \(+1\) map \(d \colon V \to V\) with \(d \circ d = 0\).
+		\item A \colorit{morphism of differential complexes} \(f \colon (V,d_V) \to (W,d_W)\) is a degree \(0\) map \(f \colon V \to W\) that satisfies \(f \circ d_V = d_W \circ f\).
+		\pause\item A \colorit{codifferential} is a degree \(-1\) map \(d^\star \colon V \to V\) with \(d^\star \circ d^\star = 0\).
+		\item A \colorit{morphism of codifferential complexes} is defined analogously.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Bidifferential complexes}
+
+	\pause A \colorit{bidifferential complex} is a triple \((V,d,d^\star)\) where
+	\((V,d)\) is a differential complex and \((V,d^\star)\) is a codifferential complex.
+
+	\bigskip
+	A \colorit{morphism of bidifferential complexes} is a degree \(0\) linear map
+	\(f \colon V \to W\) such that
+	\[
+	f \circ d = d \circ f,
+	\qquad
+	f \circ d^\star = d^\star \circ f .
+	\]
+
+	\bigskip\pause
+	The \colorit{commutator}
+	\[
+	[d,d^\star] = d \circ d^\star + d^\star \circ d
+	\]
+	defines a canonical endomorphism.
+
+	\bigskip\pause
+	When \([d,d^\star] = 0\), we obtain a so-called \colorit{mixed complex}.
+	This talk focuses on the case
+	\[
+	[d,d^\star] \neq 0.
+	\]
+\end{frame}
+
+\begin{frame}[fragile]{Deformation retractions}
+
+	\pause \colorit{Motivation}\vspace*{-16pt}
+	\[
+	\begin{tikzcd}
+		\set{z \in \bC \mid z \neq 0} \arrow[r, shift left=0.7ex, "p"] & \set{z \in \bC \mid \bars{z} = 1} \arrow[l, shift left=0.7ex, "i"]
+	\end{tikzcd}
+	\]
+	\vspace*{-8pt}\hrule
+
+	\medskip\pause A (strong) \colorit{deformation retraction} between differential complexes \((V,d_V)\) and \((W,d_W)\) consists of a pair of morphisms
+	\[
+	\begin{tikzcd}
+		(V, d_V) \arrow[r, shift left=0.7ex, "p"] & (W, d_W) \arrow[l, shift left=0.7ex, "i"]
+	\end{tikzcd}
+	\]
+	together with a map \( h \colon V \to V \) of degree \( -1 \), called the \colorit{contracting homotopy}, satisfying:
+	\[
+	p \circ i = \id_W, \qquad
+	i \circ p + d_V \circ h + h \circ d_V = \id_V.
+	\]
+
+	\pause\medskip
+	\colorit{Lemma.} Both \(i\) and \(p\) induce homology isomorphisms.
+
+	\medskip
+	\textit{Proof sketch.}
+	From \(p \circ i = \id_W\) we get \(p_\ast \circ i_\ast = \id_{H(W)}\).
+	Since \textit{chain-homotopic} morphisms induce the same map in homology, it follows that \((i \circ p)_\ast = \id_{H(V)}\).
+	Therefore \(i_\ast\) and \(p_\ast\) are inverse isomorphisms.
+\end{frame}
+
+\begin{frame}[fragile]{Contractions}
+
+	\pause\colorit{Lemma.} For a deformation retraction
+	\begin{tikzcd}[column sep=small]
+		(V, d_V) \arrow[r, shift left=0.7ex, "p"]
+		& (W,d_W) \arrow[l, shift left=0.7ex, "i"],
+	\end{tikzcd}
+	\[
+	(W, d_W) \cong \big(\img(i \circ p), d_V\big).
+	\]
+
+	\pause\smallskip\textit{Proof.}
+	Since \(p \circ i = \id_W\) one has \(i\) is injective and \(p\) is surjective.
+	Obviously, \(i\) is surjective onto its image \(i(W)\) so it suffices to show that \(i(W) = (i \circ p)(V)\), which follows from the surjectivity of \(p\).
+
+	\pause\bigskip
+	\colorit{Definition.} A \colorit{contraction} is a bidifferential complex \( (V, d, h) \) such that:
+	\[
+	h \circ d \circ h = h.
+	\]
+
+	\pause\smallskip\colorit{Lemma.} In a contraction \(p \defeq \id - d \circ h - h \circ d\) is a projection, so:
+	\[
+	V \cong \img p \oplus \ker p.
+	\]
+
+	\pause\smallskip\textit{Proof.}\vspace*{-18pt}
+		\begin{align*}
+			p \circ p
+			&= (\id - d \circ h - h \circ d) \circ (\id - d \circ h - h \circ d) \\
+			&= \id - d \circ h - h \circ d \\
+			&\quad - \underline{d \circ h} + \underline{d \circ h \circ d \circ h} + \cancel{d \circ h \circ h \circ d} \\
+			&\quad - \overline{h \circ d} + \cancel{h \circ d \circ d \circ h} + \overline{h \circ d \circ h \circ d} = p.
+	\end{align*}
+\end{frame}
+
+\begin{frame}[fragile]{Minimal contractions}
+
+	\pause\smallskip\colorit{Lemma.} A contraction \( (V,d,h) \) determines a deformation retraction
+	\[
+	\begin{tikzcd}
+		\arrow[loop left, "h"] (V, d) \arrow[r, shift left=0.7ex, "p"]
+		& (\img p, d) \arrow[l, shift left=0.7ex, "\ \id\, \oplus\, 0"]
+	\end{tikzcd}
+	\]
+
+	\pause\smallskip\colorit{Remark.} Contractions correspond precisely to deformation retractions satisfying the so-called \textit{side conditions}.
+
+	\pause\medskip\colorit{Lemma.}
+	A contraction \( (V, d, h) \) determines a deformation retraction of \( (V, d) \) onto its homology if and only if
+	\[
+	d \circ h \circ d = d.
+	\]
+
+	\pause
+	\textit{Proof.}
+	Since \( (V, d) \) and \( (\img p, d) \) are quasi-isomorphic, \( (\img p, d) \) is isomorphic to the homology \( \rH(V, d) \) iff \( d|_{\img p} = 0\) iff \( d \circ p = 0 \).
+	Using the definition of \( p \), we compute:
+	\[
+	d \circ p
+	= d - d \circ d \circ h - d \circ h \circ d
+	= d - d \circ h \circ d.
+	\]
+	Therefore,
+	\[
+	d \circ p = 0 \quad \Leftrightarrow \quad d = d \circ h \circ d.
+	\]
+\end{frame}
+

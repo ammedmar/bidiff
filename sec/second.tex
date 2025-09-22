@@ -1,0 +1,127 @@
+% !TEX root = ../bidiff.tex
+
+\begin{frame}{Bicontractions}
+
+	\pause\colorit{Definition.} A bidifferential complex \( (V, d, d^\star) \) is a \colorit{bicontraction} if
+	\[
+	d^\star \circ d \circ d^\star = d^\star
+	\qquad\text{and}\qquad
+	d \circ d^\star \circ d = d.
+	\]
+
+	\pause\smallskip This notion is completely symmetric, as is the following.
+
+	\pause\bigskip\colorit{Lemma.}
+	If \( (V, d, d^\star) \) is a bicontraction, then
+	\begin{gather*}
+		\ker d \cap \ker d^\star
+		= \ker\bigl([d,d^\star]\bigr)
+		\cong \rH(V,d) \cong \rH(V,d^\star), \\
+		V = \ker\bigl([d,d^\star]\bigr) \oplus \img d \oplus \img d^\star.
+	\end{gather*}
+
+	\smallskip\pause\textit{Proof sketch.} The claims about homology follow from the fact that contractions define deformation retractions onto homology.
+	The other statements follow from straightforward linear algebra computations.
+
+	\pause\medskip In practice, the requirements for a bidifferential complex to be a bicontraction are often too restrictive.
+	We will next introduce assumptions that still ensure the conclusion of the lemma.
+\end{frame}
+
+\begin{frame}{Green's operators}
+	\pause
+	Consider any linear \(L \colon V \to V\) and suppose
+	\[
+	V = \img(L) \oplus \ker(L).
+	\]
+	\pause
+	Let \( \pi \colon V \to \ker (L)\) be the projection.
+	Notice that \( L + \pi \) is invertible, as its kernel is trivial and its image is all of \( V \).
+	In this case
+	\[
+	R \defeq (L + \pi)^{-1} \circ (\id_V - \pi)
+	\]
+	satisfies \((L \circ R)|_{\img L} = \id_L\).
+
+	\medskip\pause\hrule\medskip A bidifferential complex \((V,d,d^\star)\) \colorit{admits a Green's operator} if there exists a projection \( \pi \colon V \to V \) onto a complement of \( \img([d,d^\star]) \) such that \( [d,d^\star] + \pi \) is invertible.
+
+	\medskip In this case, the \colorit{Green's operator} is
+	\[
+	G \defeq \big([d,d^\star] + \pi\big)^{-1} \circ (\id_V - \pi).
+	\]
+\end{frame}
+
+\begin{frame}{Hodge decomposition}
+
+	\pause\colorit{Theorem.} If \((V,d,d^\star)\) admits a Green's operator \(G\) then both \((d, G \circ d^\star, V)\) and \((G \circ d, d^\star, V)\) are bicontractions and
+	\pause\begin{gather*}
+		\ker d \cap \ker d^\star
+		= \ker\bigl([d,d^\star]\bigr)
+		\cong \rH(V,d) \cong \rH(V,d^\star), \\
+		V = \ker\bigl([d,d^\star]\bigr) \oplus \img d \oplus \img d^\star.
+	\end{gather*}
+
+	\pause\medskip\textit{Proof sketch.} One checks that \(G\) restricts to a bidifferential automorphism of \(\img([d,d^\star])\).
+	The four bicontraction claims are similar, for example:
+	\begin{align*}
+		(G \circ d^\star) \circ d \circ (G \circ d^\star)
+		&= G \circ (d^\star \circ d) \circ (G \circ d^\star) \\
+		&= G \circ ([d,d^\star] - d \circ d^\star) \circ (G \circ d^\star) \\
+		&= G \circ ([d,d^\star] \circ G) \circ d^\star - G \circ d \circ G \circ (d^\star \circ d^\star) \\
+		&= G \circ d^\star.
+	\end{align*}
+	The rest of the statements follows from checking that \(G\) does not change the subspaces involved.
+\end{frame}
+
+\begin{frame}{Example: Differential forms}
+
+	\pause If \(M\) is a \colorit{Riemannian} manifold
+	\[
+	(\Omega^\bullet(M), d, d^\star)
+	\]
+	is a bidifferential complex where \(d^\star\)---known as the \colorit{Hodge codifferential}---is the adjoint of the de Rham differential \(d\).
+
+	\medskip\pause \([d,d^\star]\) is the \colorit{Laplacian}, an \textit{elliptic} operator, hence \((\Omega^\bullet(M), d, d^\star)\) admits a Green's operator.
+	The resulting Hodge decomposition is classical.
+
+	\medskip\pause\colorit{Warning}: In Lorentzian signature \([d,d^\star]\) is hyperbolic and there is no Hodge decomposition for general spacetime manifolds.
+
+	\pause\medskip\colorit{Foreshadow}: Differential forms carry more structure, the wedge product.
+\end{frame}
+
+\begin{frame}[fragile]{Homotopy transfer}
+	\pause Given a deformation retraction
+	\(\begin{tikzcd}[column sep=small]
+		\arrow[loop left, "\mathsf{h}"] V \arrow[r, shift left=0.7ex, "\mathsf{p}"]
+		& W \arrow[l, shift left=0.7ex, "\mathsf{i}"],
+	\end{tikzcd}\)
+	and a dg commutative and associative product on \(V\) we get a dg comm. product on \(W\) given by
+	\raisebox{-.4\height}{\includegraphics[scale=.13]{sec/m2.pdf}}
+	\pause which is associative up to the homotopy
+	\raisebox{-.4\height}{\includegraphics[scale=.1]{sec/m3.pdf}}.
+
+	\pause\medskip The following collection of \textit{higher homotopies} gives \((W, d_w)\) the structure of a homotopy commutative algebra (\(\rC_\infty\)-algebra), the \colorit{transferred structure}:
+	\[
+	\includegraphics[scale=.1]{sec/mk.pdf}
+	\]
+	\vspace*{-20pt}
+
+	where \(\mathsf{PBT}_{\mathsf{n}}\) is the set of all planar binary rooted trees with \(\mathsf{n}\) leaves.
+\end{frame}
+
+\begin{frame}[fragile]{Rational homotopy theory}
+
+	\pause\medskip Let \(M\) be a Riemannian manifold.
+	Since \((\Omega^\bullet(M), d, G \circ d^\star)\) is a bicontraction, we can transfer the wedge product on differential forms using formulas with \(\mathsf h = G \circ d^\star\) decorating inner edges of planar binary trees.
+	\[
+	\includegraphics[scale=.1]{sec/mk.pdf}
+	\]
+
+	\vspace*{-5pt}\pause\colorit{What information is encoded in the resulting \(\rC_\infty\)-algebra structure?}
+
+	\pause\medskip By Quillen's and Sullivan's theory, up to \(\rC_\infty\)-isomorphism, the \textit{rational homotopy type} of \(M\).
+
+	\pause\medskip\colorit{Consequence:} Although we use \(d^\star\), which depends on the metric, to construct this \(\rC_\infty\)-algebra, it is independent of the metric.
+
+	\pause\medskip Next time, we will consider the \colorit{Lorentzian} case, where, although there is no Hodge decomposition, these same formulas carry geometric and physical information.
+\end{frame}
+
