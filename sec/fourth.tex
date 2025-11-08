@@ -1,0 +1,86 @@
+\begin{frame}{Lorenz gauge}
+
+	\pause \colorit{Gauge fixing} selects preferred representatives in each gauge orbit.
+
+	\pause\medskip\colorit{Lorenz gauge}: choose \(A\) with \(d^\star A = 0\).
+
+	\pause\medskip\colorit{Theorem.} A \(1\)-form in \(\ker [d,d^\star]\) is a solutions to Maxwell's equations in Lorenz gauge.
+
+	\pause\medskip\colorit{Proof}. With \(F = dA\) and \([d, d^\star] \defeq d \circ d^\star + d^\star \circ d\),
+	\[
+	d^\star F = d^\star dA = [d, d^\star] A = 0.
+	\]
+	Residual gauge: \(A \mapsto A + d\lambda\) preserves \(d^\star A=0\) iff \([d, d^\star] \lambda = 0\). \hfill \qed
+
+	\pause\bigskip In Riemannian signature, \([d,d^\star]\) is elliptic and its kernel represented \(\rH^\bullet\) on closed oriented manifolds.
+
+	\pause\medskip In Minkowski spacetime, \([d,d^\star]\) is the \colorit{wave operator} \(\Box\), which is hyperbolic.
+
+	\pause\medskip An important type of solutions are \colorit{plane waves}.
+\end{frame}
+
+\begin{frame}{Plane waves}
+
+	\pause Given the data of a parallel \(k \in \Gamma(\rT\R^{1,3})\) (\(\nabla k=0\)) and a parallel \(\varepsilon \in \Omega^1(\R^{1,3};\C)\) (\(\nabla\varepsilon = 0\)), its \colorit{plane-wave} is
+	\[
+	\xi_{k,\varepsilon}(x) \;=\; \varepsilon\,e^{\,i k \cdot x} \qquad (\text{real fields: } \Re A).
+	\]
+
+	\pause \colorit{Lorenz gauge}: \hspace*{22.5pt} \(d^\star \xi_{k,\varepsilon} = 0 \quad\Longleftrightarrow\quad \varepsilon(k) = 0\).
+
+	\pause\medskip\colorit{Maxwell equation in Lorenz gauge}:
+	\[
+	[d, d^\star] \xi_{k,\varepsilon} = \Box \xi_{k,\varepsilon} = 0 \quad\Longleftrightarrow\quad k \cdot k = 0.
+	\]
+
+	\pause\medskip\colorit{Remark}.
+	Using Fourier analysis, every sufficiently mild \(\phi \in \ker \Box\) can be written, up to some mild redundancy, as the real part of a superposition of plane waves in \(\ker \Box\):\vspace*{-5pt}
+	\[
+	\phi(x) = \int a(k)\,e^{\,i k \cdot x} dk.
+	\]
+
+	\pause Electromagnetism is an abelian gauge theory, so we do not see interactions between fields.
+	The next example, Chern--Simons theory, will illustrate \\ how interactions are encoded algebraically.
+\end{frame}
+
+\begin{frame}[fragile]{Integrating out fields}
+
+	\pause Two (classical) theories are said to be (perturbatively) \colorit{equivalent} is there is a cyclic \(\rL_\infty\)-quasi-isomorphism between them.
+
+	\pause\medskip Given two theories made equivalent by maps
+	\[
+	\begin{tikzcd}
+			(\cL, \set{\ell_k}) \arrow[r, shift left=0.7ex, "p"] & (\widetilde \cL, \set{\widetilde \ell_k}) \arrow[l, shift left=0.7ex, "i"]
+		\end{tikzcd}
+	\]
+	with \(p \circ i = \id\), we think of \(\widetilde\cL\) as obtained by integrating out fields in the (larger) theory \(\cL\).
+
+	\pause\medskip We can use this idea to integrate out non-physical fields of a theory.
+	The resulting theory \(\widetilde\cL\), constructed using homotopy transfer, will encode measurable invariants of the original theory.
+%	, its \colorit{scattering amplitudes}.
+
+	\pause\medskip For example, in Lorenz gauge, the physical fields of electromagnetism are 1-forms in \(\R^{1,3}\) satisfying \(\Box A \defeq [d,d^\star] A = 0\).
+
+\end{frame}
+
+\begin{frame}{Perturbation idea}
+
+	\pause We start with a field theory \((\cL, \set{\ell_k}, \angles{-,-})\) and would like to integrate out non-physical fields.
+\end{frame}
+
+\begin{frame}{Plane waves - revisited}
+
+	\pause We encountered plane waves  \(\xi_{k,\varepsilon} = \varepsilon\,e^{\,i k \cdot x}\) in electromagnetism.
+	In Lorenz gauge \(\varepsilon(k) = 0\), it is a solution to the wave equation \([d, d^\star] \xi_{k,\varepsilon} = 0\) iff \(k \dot k = 0\).
+
+	\pause In a distributional sense, plane waves generate all fields.
+	We will only consider finite linear combinations.
+
+
+	\pause How to transfer an \(\rL_\infty\)-algebra \(\big(\cL, \set{\ell_k}\big)\) using a def. retraction \((i, p, h)\)?
+
+	\pause\medskip The transfered \(\tilde \ell_k \) is the sum over all rooted trees with \(k\) leaves having: vertices decorated by the \(\ell\)'s, internal edges decorated by \(h\), incoming edges with \(i\), and the outgoing edge with \(p\).
+
+	\pause\medskip To compute scattering amplitudes say in Yang--Mills theory, we consider a collection of asymtotically free fields, i.e. plane waves \(\xi_{p_1, k_1}, \dots, \xi_{p_k, k_k}\).
+	In Lorenz gauge, the linearlized equation of motion is \(\Box \xi = 0\) (which we saw in electromagnetism).
+\end{frame}

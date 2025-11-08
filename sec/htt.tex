@@ -1,0 +1,36 @@
+\begin{frame}[fragile]{Homotopy transfer}
+	\pause Given a deformation retraction
+	\(\begin{tikzcd}[column sep=small]
+		\arrow[loop left, "\mathsf{h}"] V \arrow[r, shift left=0.7ex, "\mathsf{p}"]
+		& W \arrow[l, shift left=0.7ex, "\mathsf{i}"],
+	\end{tikzcd}\)
+	and a dg commutative and associative product on \(V\) we get a dg comm. product on \(W\) given by
+	\raisebox{-.4\height}{\includegraphics[scale=.13]{sec/m2.pdf}}
+	\pause which is associative up to the homotopy
+	\raisebox{-.4\height}{\includegraphics[scale=.1]{sec/m3.pdf}}.
+
+	\pause\medskip The following collection of \textit{higher homotopies} gives \((W, d_w)\) the structure of a homotopy commutative algebra (\(\rC_\infty\)-algebra), the \colorit{transferred structure}:
+	\[
+	\includegraphics[scale=.1]{sec/mk.pdf}
+	\]
+	\vspace*{-20pt}
+
+	where \(\mathsf{PBT}_{\mathsf{n}}\) is the set of all planar binary rooted trees with \(\mathsf{n}\) leaves.
+\end{frame}
+
+\begin{frame}[fragile]{Rational homotopy theory}
+
+	\pause\medskip Let \(M\) be a Riemannian manifold.
+	Since \((\Omega^\bullet(M), d, G \circ d^\star)\) is a bicontraction, we can transfer the wedge product on differential forms using formulas with \(\mathsf h = G \circ d^\star\) decorating inner edges of planar binary trees.
+	\[
+	\includegraphics[scale=.1]{sec/mk.pdf}
+	\]
+
+	\vspace*{-5pt}\pause\colorit{What information is encoded in the resulting \(\rC_\infty\)-algebra structure?}
+
+	\pause\medskip By Quillen's and Sullivan's theory, up to \(\rC_\infty\)-isomorphism, the \textit{rational homotopy type} of \(M\).
+
+	\pause\medskip\colorit{Consequence:} Although we use \(d^\star\), which depends on the metric, to construct this \(\rC_\infty\)-algebra, it is independent of the metric.
+
+	\pause\medskip Next time, we will consider the \colorit{Lorentzian} case, where, although there is no Hodge decomposition, these same formulas carry geometric and physical information.
+\end{frame}

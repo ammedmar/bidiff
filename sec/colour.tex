@@ -1,0 +1,110 @@
+% !TEX root = ../bidiff.tex
+
+\begin{frame}
+	\vspace*{3cm}
+	\begin{center}
+		\colorit{\Huge Part III}
+
+		\medskip
+		{\Large Colour-Kinematics and}
+
+		\smallskip
+		{\Large Coexact BV algebras}
+	\end{center}
+\end{frame}
+
+\begin{frame}{Plane waves}
+	\pause Although there is no global Hodge decomp. for forms on Lorentzian signature, to compute scattering amplitudes one can restrict attention to a subspace of solutions to the wave equation (\([d,d^\star] \phi = 0\)).
+
+	\pause\medskip Given the data of a parallel \(k \in \Gamma(\rT\R^{1,3})\) (\(\nabla k=0\)) with \(k \cdot k = 0\) and a parallel \(\varepsilon \in \Omega^1(\R^{1,3};\C)\) (\(\nabla\varepsilon = 0\)), its \colorit{plane-wave} is
+	\[
+	\xi_{k,\varepsilon}(x) \;=\; \varepsilon\,e^{\,i k \cdot x} \qquad (\text{real fields: } \Re A).
+	\]
+
+	\pause\medskip\colorit{Remark}.
+	Using Fourier analysis, every sufficiently mild \(\phi \in \ker \Box\) can be written, up to some mild redundancy, as the real part of a superposition of plane waves in \(\ker \Box\):\vspace*{-5pt}
+	\[
+	\phi(x) = \int a(k)\,e^{\,i k \cdot x} dk.
+	\]
+\end{frame}
+
+\begin{frame}{Homotopy transfer and scattering amplitudes}
+
+	\pause Plane waves play a central role in the computation of \colorit{scattering amplitudes}.
+
+	\medskip Intuitively, one considers interactions among plane-wave solutions and studies their outcome in the free (asymptotic) limit.
+
+	\medskip\pause Algebraically, this amounts to transferring the homotopy Lie algebra \(\set{\ell_k}\) describing the field theory to the subcomplex of plane-wave solutions.
+	The resulting \colorit{transferred structure} \(\set{\bar\ell_k}\) encodes the same information on this ``on-shell'' subspace.
+
+	\medskip\pause Scattering amplitudes are then obtained by evaluating the cyclic pairing on the transferred operations:
+	\[
+	\cA(\chi_0,\chi_1,\dots,\chi_n)
+	= \angles[\big]{\chi_0,\, \bar\ell_n(\chi_1,\dots,\chi_n)}.
+	\]
+
+	\pause To accomplish the homotopy transfer we use a Green's operator as in the first part of this talk!
+\end{frame}
+
+\begin{frame}{Color--kinematics duality}
+
+	\pause In all the examples discussed, the (homotopy) Lie algebra governing the field theory factorizes as
+	\[
+	\cL \cong \fg \ot \cK,
+	\]
+	where \(\fg\) is a Lie algebra encoding the \colorit{color} structure, and \(\cK\) is a (homotopy) commutative algebra encoding the \colorit{kinematics}.
+
+	\medskip\pause
+	This factorization underlies the \colorit{color--kinematics duality}, first observed in 2008 in the study of Yang--Mills amplitudes: kinematic numerators can be organized to satisfy the same antisymmetry and Jacobi identities as the color factors, indicating that the kinematic algebra \(\cK\) admits a hidden Lie-type structure.
+
+	\medskip\pause
+	\colorit{Ansatz} (Reiterer): the color--kinematics duality arises from the presence of a ``\textit{homotopy coexact Batalin--Vilkovisky algebra}'' structure on \(\cK\).
+
+	\medskip\pause A satisfactory model for these algebras was missing.
+
+\end{frame}
+
+\begin{frame}{Coexact BV algebras}
+	\pause A \colorit{coexact Batalin--Vilkovisky algebra} (\colorit{\(\cBV\)-algebra}) is a tuple \((A, d, m, \triangle)\) with \((A,d,m)\) a commutative and associative dg algebra, \(\triangle\) nilpotent, of degree \(-|d|\), and satisfying the second-order relation.
+
+	\medskip A (dg) BV algebra is a \(\cBV\)-algebra when the \colorit{obstruction} \([d,\triangle]\) vanishes.
+
+	\medskip\pause \colorit{Remark}. The Lie bracket we were looking for, which appears obstructed, is \([\triangle, m]\).
+
+	\medskip\pause \colorit{Example}. Forms on a pseudo--Riemannian manifold with \(\triangle = d^\star\).
+
+	\medskip\pause \colorit{Remark}. Contrast to exact BV algebras of Poisson geometry.
+\end{frame}
+
+\begin{frame}[fragile]{Our contribution}
+	\pause Using Koszul duality theory we constructed \(\cBV_\infty\), a cofibrant operad fitting in the following commutative diagram, where the horizontal compositions are the canonical inclusions:
+	\begin{equation*}
+		\begin{tikzcd}[row sep=large, column sep=large]
+			\Com_\infty \dar[->>, "\sim"] \arrow[r, >->, "\sim"] &
+			\cBV_\infty \dar[->>, "\sim"] \arrow[r,->>] &
+			\BV_{\!\infty} \dar[->>, "\sim"] \\
+			\Com \arrow[r, "\sim"] &
+			\cBV \arrow[r,->>] &
+			\BV.
+		\end{tikzcd}
+	\end{equation*}
+	Here \(\rightarrowtail\) denotes a cofibration, \(\twoheadrightarrow\) a fibration, and \(\xra{\sim}\) a weak equivalence.
+
+	\pause\medskip Additionally,
+	\begin{enumerate}
+		\item[(1)] Any \(\rC_\infty\)-algebra defines a \(\cBV_{\!\infty}\)-algebra after arbitrarily choosing certain \colorit{extra generating maps}.
+		\item[(2)] A \(\cBV_{\!\infty}\)-algebra defines a \(\BV_{\!\infty}\)-algebra if and only if certain explicitly defined \colorit{obstruction maps} vanish.
+		\item[(3)] The recently (2024) defined algebraic structure on the kinematic algebra of \colorit{Yang--Mills} theory fits in our framework.
+	\end{enumerate}
+\end{frame}
+
+%\begin{frame}{Double copy and Hopf structures}
+%	\pause A surprising use of the the Kinematics Lie algebra is that physicist can replace the colour Lie algebra with a copy of the colour-Lie algebra to obtain another field theory.
+%	\[
+%	\cL = \fg \ot \cK \mapsto \bar\cL \defeq \cK \ot \cK.
+%	\]
+%
+%	In the case of Yang--Mills, the resulting theory is a the so-called double field theory, a toy model for a theory with gravity.
+%
+%	It is natural then to wonder how to generally define a Hopf structure on \(\cBV_\infty\).
+%\end{frame}

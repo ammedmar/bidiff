@@ -21,7 +21,7 @@
 	\end{gather*}
 
 	\smallskip\pause\textit{Proof sketch.} The claims about homology follow from the fact that contractions define deformation retractions onto homology.
-	The other statements follow from straightforward linear algebra computations.
+	The other statements follow from straightforward linear algebra computations. \hfil\qed
 
 	\pause\medskip In practice, the requirements for a bidifferential complex to be a bicontraction are often too restrictive.
 	We will next introduce assumptions that still ensure the conclusion of the lemma.
@@ -72,56 +72,42 @@
 	The rest of the statements follows from checking that \(G\) does not change the subspaces involved.
 \end{frame}
 
+%\begin{frame}{Example: Differential forms}
+%
+%	\pause If \(M\) is a \colorit{Riemannian} manifold
+%	\[
+%	(\Omega^\bullet(M), d, d^\star)
+%	\]
+%	is a bidifferential complex where \(d^\star\)---known as the \colorit{Hodge codifferential}---is the adjoint of the de Rham differential \(d\).
+%
+%	\medskip\pause \([d,d^\star]\) is the \colorit{Laplacian}, an \textit{elliptic} operator, hence \((\Omega^\bullet(M), d, d^\star)\) admits a Green's operator.
+%	The resulting Hodge decomposition is classical.
+%
+%	\medskip\pause\colorit{Warning}: In Lorentzian signature \([d,d^\star]\) is hyperbolic and there is no Hodge decomposition for general spacetime manifolds.
+%
+%	\pause\medskip\colorit{Foreshadow}: Differential forms carry more structure, the wedge product.
+%\end{frame}
+
 \begin{frame}{Example: Differential forms}
 
-	\pause If \(M\) is a \colorit{Riemannian} manifold
+	\pause
+	For any (pseudo-)Riemannian manifold \(M\), the space of differential forms
 	\[
 	(\Omega^\bullet(M), d, d^\star)
 	\]
-	is a bidifferential complex where \(d^\star\)---known as the \colorit{Hodge codifferential}---is the adjoint of the de Rham differential \(d\).
+	forms a bidifferential complex, where \(d^\star\)---the \colorit{Hodge codifferential}---is the adjoint of the de Rham differential \(d\) with respect to the metric.
 
-	\medskip\pause \([d,d^\star]\) is the \colorit{Laplacian}, an \textit{elliptic} operator, hence \((\Omega^\bullet(M), d, d^\star)\) admits a Green's operator.
-	The resulting Hodge decomposition is classical.
+	\medskip\pause
+	The nature of the operator \([d, d^\star]\) depends on the signature of the metric:
 
-	\medskip\pause\colorit{Warning}: In Lorentzian signature \([d,d^\star]\) is hyperbolic and there is no Hodge decomposition for general spacetime manifolds.
+	\medskip\pause
+	In \colorit{Riemannian} signature, \([d, d^\star]\) is the \colorit{Laplace--Beltrami operator}, which is \textit{elliptic}. Consequently, \((\Omega^\bullet(M), d, d^\star)\) admits a Green’s operator and the previous construction gives rise to the classical \colorit{Hodge decomposition}.
 
-	\pause\medskip\colorit{Foreshadow}: Differential forms carry more structure, the wedge product.
-\end{frame}
+	\medskip\pause
+	In \colorit{Lorentzian} signature, \([d, d^\star]\) becomes the \colorit{wave operator} (or d’Alembertian), which is \textit{hyperbolic}.
+	In this case, a global Hodge decomposition generally fails to exist.
 
-\begin{frame}[fragile]{Homotopy transfer}
-	\pause Given a deformation retraction
-	\(\begin{tikzcd}[column sep=small]
-		\arrow[loop left, "\mathsf{h}"] V \arrow[r, shift left=0.7ex, "\mathsf{p}"]
-		& W \arrow[l, shift left=0.7ex, "\mathsf{i}"],
-	\end{tikzcd}\)
-	and a dg commutative and associative product on \(V\) we get a dg comm. product on \(W\) given by
-	\raisebox{-.4\height}{\includegraphics[scale=.13]{sec/m2.pdf}}
-	\pause which is associative up to the homotopy
-	\raisebox{-.4\height}{\includegraphics[scale=.1]{sec/m3.pdf}}.
-
-	\pause\medskip The following collection of \textit{higher homotopies} gives \((W, d_w)\) the structure of a homotopy commutative algebra (\(\rC_\infty\)-algebra), the \colorit{transferred structure}:
-	\[
-	\includegraphics[scale=.1]{sec/mk.pdf}
-	\]
-	\vspace*{-20pt}
-
-	where \(\mathsf{PBT}_{\mathsf{n}}\) is the set of all planar binary rooted trees with \(\mathsf{n}\) leaves.
-\end{frame}
-
-\begin{frame}[fragile]{Rational homotopy theory}
-
-	\pause\medskip Let \(M\) be a Riemannian manifold.
-	Since \((\Omega^\bullet(M), d, G \circ d^\star)\) is a bicontraction, we can transfer the wedge product on differential forms using formulas with \(\mathsf h = G \circ d^\star\) decorating inner edges of planar binary trees.
-	\[
-	\includegraphics[scale=.1]{sec/mk.pdf}
-	\]
-
-	\vspace*{-5pt}\pause\colorit{What information is encoded in the resulting \(\rC_\infty\)-algebra structure?}
-
-	\pause\medskip By Quillen's and Sullivan's theory, up to \(\rC_\infty\)-isomorphism, the \textit{rational homotopy type} of \(M\).
-
-	\pause\medskip\colorit{Consequence:} Although we use \(d^\star\), which depends on the metric, to construct this \(\rC_\infty\)-algebra, it is independent of the metric.
-
-	\pause\medskip Next time, we will consider the \colorit{Lorentzian} case, where, although there is no Hodge decomposition, these same formulas carry geometric and physical information.
+	\medskip\pause
+	\colorit{Foreshadow}: The complex \((\Omega^\bullet(M), d, d^\star)\) carries additional algebraic structure which we will use to understand the phenomenon of colour-kinematics duality in perturbative gauge theory.
 \end{frame}
 
